@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISR Learn — BTS SIO option SISR</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="app">
+<header>
+<div class="navbar">
+<div class="logo"><div class="m">S</div><div>SISR Learn</div></div>
+<div class="navlinks">
+<a href="#accueil" class="active" onclick="show('accueil')">Accueil</a>
+<a href="#reseaux" onclick="show('reseaux')">Réseaux</a>
+<a href="#systemes" onclick="show('systemes')">Systèmes</a>
+<a href="#securite" onclick="show('securite')">Sécurité</a>
+<a href="#scripting" onclick="show('scripting')">Scripting</a>
+<a href="#quiz" onclick="show('quiz')">Quiz</a>
+<a href="#outils" onclick="show('outils')">Outils</a>
+</div>
+<button class="theme" id="themeBtn" onclick="toggleTheme()">🌙 Sombre</button>
+</div>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<section id="accueil" class="section active">
+<div class="hero">
+<h1>BTS SIO <span style="opacity:.9">Option SISR</span></h1>
+<p>Apprends l'infrastructure, les systèmes et les réseaux par la pratique. Exercices interactifs, quiz, calculateurs et flashcards.</p>
+<div class="stats">
+<div class="stat"><span class="n">6</span><span class="l">Modules</span></div>
+<div class="stat"><span class="n">16</span><span class="l">Exercices</span></div>
+<div class="stat"><span class="n">10</span><span class="l">Questions quiz</span></div>
+<div class="stat"><span class="n">8</span><span class="l">Flashcards</span></div>
+</div>
+</div>
+
+<div class="prog">
+<span class="pl">Progression globale</span>
+<div class="bar"><div class="fill" id="gFill"></div></div>
+<span class="pt" id="gTxt">0%</span>
+</div>
+
+<div class="dash">
+<div class="card">
+<h3>🌐 Réseaux</h3>
+<ul>
+<li>OSI &amp; TCP/IP</li>
+<li>IPv4 / IPv6</li>
+<li>Sous-réseautage</li>
+<li>VLAN &amp; routage</li>
+<li>Outils de diagnostic</li>
+</ul>
+<div style="margin-top:1rem;"><button class="btn pri" onclick="show('reseaux')">Ouvrir</button></div>
+</div>
+<div class="card">
+<h3>🖥️ Systèmes serveurs</h3>
+<ul>
+<li>Windows Server</li>
+<li>Active Directory</li>
+<li>Linux Debian/Ubuntu</li>
+<li>DNS, DHCP, SSH</li>
+<li>GPO &amp; Stratégies</li>
+</ul>
+<div style="margin-top:1rem;"><button class="btn pri" onclick="show('systemes')">Ouvrir</button></div>
+</div>
+<div class="card">
+<h3>🔐 Sécurité</h3>
+<ul>
+<li>Pare-feu &amp; DMZ</li>
+<li>VPN IPsec / SSL</li>
+<li>Sauvegarde 3-2-1</li>
+<li>PRA / PPI, RTO / RPO</li>
+<li>Chiffrement &amp; PKI</li>
+</ul>
+<div style="margin-top:1rem;"><button class="btn pri" onclick="show('securite')">Ouvrir</button></div>
+</div>
+<div class="card">
+<h3>⌨️ Scripting &amp; Auto</h3>
+<ul>
+<li>PowerShell</li>
+<li>Bash</li>
+<li>Python (notions)</li>
+<li>Automatisation</li>
+</ul>
+<div style="margin-top:1rem;"><button class="btn pri" onclick="show('scripting')">Ouvrir</button></div>
+</div>
+<div class="card">
+<h3>☁️ Virtualisation</h3>
+<ul>
+<li>Hyperviseurs</li>
+<li>VMware / Hyper-V</li>
+<li>Proxmox</li>
+<li>Docker &amp; Cloud</li>
+</ul>
+<div style="margin-top:1rem;"><button class="btn pri" onclick="show('systemes')">Ouvrir</button></div>
+</div>
+<div class="card">
+<h3>📊 Exploitation</h3>
+<ul>
+<li>GLPI / Ticketing</li>
+<li>Supervision</li>
+<li>Inventaire</li>
+<li>Déploiement d'images</li>
+</ul>
+<div style="margin-top:1rem;"><button class="btn pri" onclick="show('exploitation')">Ouvrir</button></div>
+</div>
+</div>
+</section>
+
+<!-- RÉSEAUX -->
+<section id="reseaux" class="section">
+<div style="max-width:800px;margin:0 auto 2rem;">
+<h2 style="margin-bottom:1rem;color:var(--pd);">Réseaux — Exercices interactifs</h2>
+<p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem;">Entraîne-toi au calcul d'adresses IPv4 et à la reconnaissance des commandes.</p>
+
+<div class="ex-grid">
+<div class="ex-card">
+<span class="ex-badge easy">Débutant</span>
+<h4>1. Calcul de sous-réseau</h4>
+<div class="input-group">
+<label>Adresse IP</label>
+<input type="text" id="subIp" placeholder="192.168.1.0">
+</div>
+<div class="input-group">
+<label>Masque (CIDR)</label>
+<input type="number" id="subMask" placeholder="24" min="0" max="32">
+</div>
+<button class="btn pri" onclick="calcSub()">Calculer</button>
+<div id="subRes" class="feedback"></div>
+<div id="subAns" style="margin-top:1rem;font-size:.9rem;color:#334155;"></div>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge med">Intermédiaire</span>
+<h4>2. Trouve le bon masque</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Le réseau <code id="netQ">10.0.0.0</code> doit accueillir <code id="hostQ">50</code> hôtes minimum. Quel masque CIDR convient ?</p>
+<div class="input-group">
+<label>Réponse (/X)</label>
+<input type="number" id="maskAns" min="0" max="32">
+</div>
+<button class="btn pri" onclick="checkMask()">Vérifier</button>
+<div id="maskRes" class="feedback"></div>
+<button class="btn out" style="margin-top:.7rem;" onclick="newMaskQuest()">Nouvelle question</button>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge easy">Débutant</span>
+<h4>3. Commande réseau Linux</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Quelle commande affiche les interfaces réseau sous Linux ?</p>
+<div class="input-group">
+<label>Ta réponse</label>
+<input type="text" id="linuxCmd" placeholder="ip a ...">
+</div>
+<button class="btn pri" onclick="checkLinuxCmd()">Vérifier</button>
+<div id="linuxRes" class="feedback"></div>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge med">Intermédiaire</span>
+<h4>4. Ports et protocoles</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Quel est le port par défaut de <code id="protoQ">HTTPS</code> ?</p>
+<div class="input-group">
+<label>Numéro de port</label>
+<input type="number" id="portAns" min="1" max="65535">
+</div>
+<button class="btn pri" onclick="checkPort()">Vérifier</button>
+<div id="portRes" class="feedback"></div>
+<button class="btn out" style="margin-top:.7rem;" onclick="newProtoQuest()">Nouveau protocole</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SYSTÈMES -->
+<section id="systemes" class="section">
+<div style="max-width:800px;margin:0 auto 2rem;">
+<h2 style="margin-bottom:1rem;color:var(--pd);">Systèmes serveurs — Windows &amp; Linux</h2>
+<p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem;">Pratique les commandes essentielles et les scénarios Active Directory.</p>
+
+<div class="ex-grid">
+<div class="ex-card">
+<span class="ex-badge easy">Débutant</span>
+<h4>5. PowerShell — Créer un utilisateur AD</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Complète la commande PowerShell pour créer l'utilisateur <code>Dupont</code> dans l'OU <code>Users</code> du domaine <code>entreprise.local</code> :</p>
+<div class="input-group">
+<label>New-ADUser ...</label>
+<input type="text" id="psAns" placeholder="-Name 'Dupont' -SamAccountName ...">
+</div>
+<button class="btn pri" onclick="checkPS()">Vérifier</button>
+<div id="psRes" class="feedback"></div>
+<div style="margin-top:.8rem;"><button class="btn out" onclick="showPSIndice()">Indice</button> <button class="btn out" onclick="showPSReponse()">Réponse</button></div>
+<div id="psIndice" style="margin-top:.7rem;font-size:.85rem;color:var(--muted);display:none;"></div>
+<div id="psReponse" style="margin-top:.7rem;font-size:.85rem;color:var(--p);display:none;"></div>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge easy">Débutant</span>
+<h4>6. Linux — Permission chmod</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Tu veux tous les droits au propriétaire, et lecture+exécution au groupe et aux autres. Quel code chmod ?</p>
+<div class="input-group">
+<label>chmod ___ fichier</label>
+<input type="text" id="chmodAns" placeholder="755">
+</div>
+<button class="btn pri" onclick="checkChmod()">Vérifier</button>
+<div id="chmodRes" class="feedback"></div>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge med">Intermédiaire</span>
+<h4>7. Linux — Gestion des services</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Quelle commande démarre et active un service au démarrage avec systemd ?</p>
+<div class="input-group">
+<label>Ta commande</label>
+<input type="text" id="sysdAns" placeholder="systemctl enable --now ...">
+</div>
+<button class="btn pri" onclick="checkSysd()">Vérifier</button>
+<div id="sysdRes" class="feedback"></div>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge hard">Avancé</span>
+<h4>8. Scénario Active Directory</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Un utilisateur ne peut pas ouvrir sa session sur un poste domaine. Quelle est la première chose à vérifier ?</p>
+<div class="input-group">
+<label>Ta réponse</label>
+<textarea id="adScen" rows="2" placeholder="Vérifier la connectivité réseau, le compte verrouillé, le DNS..."></textarea>
+</div>
+<button class="btn pri" onclick="checkAD()">Vérifier</button>
+<div id="adRes" class="feedback"></div>
+<div id="adCorrection" style="margin-top:.8rem;font-size:.85rem;color:var(--muted);display:none;"><strong>Correction :</strong> 1) Vérifier que le compte n'est pas verrouillé/désactivé dans AD. 2) Vérifier la connectivité réseau vers un contrôleur de domaine. 3) Vérifier le DNS (le poste doit pointer vers le DC). 4) Vérifier l'heure synchronisée (Kerberos).</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SÉCURITÉ -->
+<section id="securite" class="section">
+<div style="max-width:800px;margin:0 auto 2rem;">
+<h2 style="margin-bottom:1rem;color:var(--pd);">Sécurité — Pare-feu, VPN, Sauvegarde</h2>
+<p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem;">Teste tes connaissances sur les règles de filtrage et la continuité d'activité.</p>
+
+<div class="ex-grid">
+<div class="ex-card">
+<span class="ex-badge med">Intermédiaire</span>
+<h4>9. Règle de sauvegarde 3-2-1</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Que signifient les chiffres 3, 2 et 1 dans la règle de sauvegarde ?</p>
+<div class="input-group">
+<label>Ta réponse</label>
+<textarea id="backupAns" rows="2" placeholder="3 copies, 2 supports différents, 1 copie hors site..."></textarea>
+</div>
+<button class="btn pri" onclick="checkBackup()">Vérifier</button>
+<div id="backupRes" class="feedback"></div>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge med">Intermédiaire</span>
+<h4>10. RTO vs RPO</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Lequel correspond à la perte de données maximale acceptable ?</p>
+<div class="input-group">
+<label>RTO ou RPO ?</label>
+<select id="rtoRpo"><option value="">Choisir</option><option value="RTO">RTO</option><option value="RPO">RPO</option></select>
+</div>
+<button class="btn pri" onclick="checkRtoRpo()">Vérifier</button>
+<div id="rtoRpoRes" class="feedback"></div>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge easy">Débutant</span>
+<h4>11. Port pare-feu</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Pour autoriser le trafic web sécurisé entrant, quel port ouvrir sur le pare-feu ?</p>
+<div class="input-group">
+<label>Numéro de port</label>
+<input type="number" id="fwPort" min="1" max="65535">
+</div>
+<button class="btn pri" onclick="checkFw()">Vérifier</button>
+<div id="fwRes" class="feedback"></div>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge hard">Avancé</span>
+<h4>12. Scénario VPN</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Une entreprise veut relier deux sites distants de façon sécurisée sur Internet. Quel type de VPN recommanderais-tu ?</p>
+<div class="input-group">
+<label>Ta réponse</label>
+<input type="text" id="vpnAns" placeholder="IPsec site-à-site ...">
+</div>
+<button class="btn pri" onclick="checkVpn()">Vérifier</button>
+<div id="vpnRes" class="feedback"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SCRIPTING -->
+<section id="scripting" class="section">
+<div style="max-width:800px;margin:0 auto 2rem;">
+<h2 style="margin-bottom:1rem;color:var(--pd);">Scripting &amp; Automatisation</h2>
+<p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem;">PowerShell et Bash pour automatiser l'administration.</p>
+
+<div class="ex-grid">
+<div class="ex-card">
+<span class="ex-badge med">Intermédiaire</span>
+<h4>13. Bash — Sauvegarde simple</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Quel opérateur permet de concaténer une variable <code>$DATE</code> dans un nom de fichier Bash ?</p>
+<div class="input-group">
+<label>Exemple : backup_$DATE.tar.gz</label>
+<input type="text" id="bashConcat" placeholder="${DATE} ou $DATE">
+</div>
+<button class="btn pri" onclick="checkBash()">Vérifier</button>
+<div id="bashRes" class="feedback"></div>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge med">Intermédiaire</span>
+<h4>14. PowerShell — Filtrer les services</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Quelle cmdlet affiche uniquement les services en cours d'exécution ?</p>
+<div class="input-group">
+<label>Get-Service | ...</label>
+<input type="text" id="psFilter" placeholder="Where-Object {$_.Status -eq 'Running'}">
+</div>
+<button class="btn pri" onclick="checkPsFilter()">Vérifier</button>
+<div id="psFilterRes" class="feedback"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EXPLOITATION -->
+<section id="exploitation" class="section">
+<div style="max-width:800px;margin:0 auto 2rem;">
+<h2 style="margin-bottom:1rem;color:var(--pd);">Exploitation &amp; Supervision</h2>
+<p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem;">Gestion du parc, tickets et supervision.</p>
+<div class="ex-grid">
+<div class="ex-card">
+<span class="ex-badge easy">Débutant</span>
+<h4>15. Niveaux de support</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">À quel niveau appartient la résolution d'un problème complexe nécessitant l'éditeur du logiciel ?</p>
+<div class="input-group">
+<label>N1, N2 ou N3 ?</label>
+<select id="niveau"><option value="">Choisir</option><option value="N1">N1</option><option value="N2">N2</option><option value="N3">N3</option></select>
+</div>
+<button class="btn pri" onclick="checkNiveau()">Vérifier</button>
+<div id="niveauRes" class="feedback"></div>
+</div>
+
+<div class="ex-card">
+<span class="ex-badge easy">Débutant</span>
+<h4>16. Outil de ticketing</h4>
+<p style="font-size:.9rem;color:#334155;margin-bottom:.7rem;">Cite un logiciel open source de gestion de parc et de tickets très utilisé en BTS SIO.</p>
+<div class="input-group">
+<label>Nom du logiciel</label>
+<input type="text" id="ticketAns" placeholder="GLPI ...">
+</div>
+<button class="btn pri" onclick="checkTicket()">Vérifier</button>
+<div id="ticketRes" class="feedback"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="section">
+<div class="quiz-wrap">
+<h3>Quiz final d'auto-évaluation</h3>
+<p style="opacity:.9;margin-bottom:1.5rem;font-size:.95rem;">Réponds à toutes les questions pour connaître ton niveau SISR.</p>
+<div id="quizContainer"></div>
+<div class="quiz-res" id="quizResult"></div>
+<button class="btn pri" style="margin-top:1rem;padding:.9rem 2rem;" onclick="verifierQuiz()">Vérifier mes réponses</button>
+</div>
+</section>
+
+<!-- OUTILS -->
+<section id="outils" class="section">
+<div style="max-width:900px;margin:0 auto 2rem;">
+<h2 style="margin-bottom:1rem;color:var(--pd);">Outils interactifs &amp; Références</h2>
+
+<div class="flash-grid">
+<div class="fc" onclick="this.classList.toggle('flipped')">
+<div class="fc-inner">
+<div class="fc-front">Modèle OSI ?</div>
+<div class="fc-back">7 couches : Physique, Liaison, Réseau, Transport, Session, Présentation, Application.</div>
+</div>
+</div>
+<div class="fc" onclick="this.classList.toggle('flipped')">
+<div class="fc-inner">
+<div class="fc-front">Adresse privée Classe C</div>
+<div class="fc-back">192.168.0.0 à 192.168.255.255</div>
+</div>
+</div>
+<div class="fc" onclick="this.classList.toggle('flipped')">
+<div class="fc-inner">
+<div class="fc-front">Rôle AD DS</div>
+<div class="fc-back">Annuaire centralisé Windows (utilisateurs, groupes, GPO).</div>
+</div>
+</div>
+<div class="fc" onclick="this.classList.toggle('flipped')">
+<div class="fc-inner">
+<div class="fc-front">Commande Linux interfaces</div>
+<div class="fc-back">ip a (ou ip addr)</div>
+</div>
+</div>
+<div class="fc" onclick="this.classList.toggle('flipped')">
+<div class="fc-inner">
+<div class="fc-front">RTO</div>
+<div class="fc-back">Recovery Time Objective : temps max pour rétablir le service.</div>
+</div>
+</div>
+<div class="fc" onclick="this.classList.toggle('flipped')">
+<div class="fc-inner">
+<div class="fc-front">Règle 3-2-1</div>
+<div class="fc-back">3 copies, 2 supports différents, 1 copie hors site.</div>
+</div>
+</div>
+<div class="fc" onclick="this.classList.toggle('flipped')">
+<div class="fc-inner">
+<div class="fc-front">Port SSH</div>
+<div class="fc-back">22 TCP</div>
+</div>
+</div>
+<div class="fc" onclick="this.classList.toggle('flipped')">
+<div class="fc-inner">
+<div class="fc-front">Port HTTPS</div>
+<div class="fc-back">443 TCP</div>
+</div>
+</div>
+</div>
+
+<div class="res-list">
+<div class="res-card">
+<div class="ic">🎥</div>
+<div>
+<h4>Réseaux / CCNA</h4>
+<p>Recherche YouTube : "sous-réseautage IPv4", "CCNA français", "VLAN routage inter-VLAN"</p>
+</div>
+</div>
+<div class="res-card">
+<div class="ic">🖥️</div>
+<div>
+<h4>Windows Server</h4>
+<p>Recherche YouTube : "Active Directory tutoriel", "Windows Server 2022 installation", "GPO"</p>
+</div>
+</div>
+<div class="res-card">
+<div class="ic">🐧</div>
+<div>
+<h4>Linux</h4>
+<p>Recherche YouTube : "Linux débutant commandes", "administration système linux", "bash scripting"</p>
+</div>
+</div>
+<div class="res-card">
+<div class="ic">🔐</div>
+<div>
+<h4>Sécurité</h4>
+<p>Recherche YouTube : "pare-feu ufw", "VPN WireGuard", "PRA PPI informatique", "RGPD entreprise"</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+SISR Learn — Plateforme interactive BTS SIO option SISR. Pour étudiants en infrastructure, systèmes et réseaux.
+</footer>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
