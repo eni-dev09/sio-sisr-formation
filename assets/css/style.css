@@ -290,6 +290,36 @@ input:focus{ outline:none; border-color:var(--accent); box-shadow:var(--glow-cya
 .res-card h4{ font-size:0.95rem; margin-bottom:0.25rem; color:var(--text); }
 .res-card p{ font-size:0.85rem; color:var(--muted); }
 
+/* Videos */
+.video-section{ margin-bottom:2rem; }
+.video-section h3{ color:var(--accent); margin-bottom:1rem; display:flex; align-items:center; gap:.5rem; }
+.video-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
+.video-card{
+  background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); transition:transform .2s;
+}
+.video-card:hover{ transform:translateY(-3px); border-color:var(--accent); }
+.video-thumb{
+  position:relative; height:170px; background:#0b1018; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:0.8rem;
+}
+.video-thumb .play{
+  width:48px; height:48px; background:var(--accent); color:#010407; border-radius:50%; display:grid; place-items:center; font-size:1.4rem;
+  box-shadow:var(--glow-cyan); animation:pulse 2s infinite;
+}
+@keyframes pulse{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
+.video-card .vd-body{ padding:1rem; }
+.video-card h4{ font-size:0.95rem; margin-bottom:0.3rem; color:var(--text); }
+.video-card p{ font-size:0.8rem; color:var(--muted); margin-bottom:0.7rem; }
+.video-card .vd-meta{ display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); font-family:var(--font-mono); }
+.video-link{
+  display:inline-flex; align-items:center; gap:.4rem; margin-top:.6rem; font-size:0.8rem; font-weight:700; color:var(--accent);
+}
+.video-link:hover{ color:#33e0ff; text-decoration:underline; }
+
+/* Exercise video tag */
+.ex-vid{ margin-top:.8rem; padding:.6rem .9rem; background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.2); border-radius:8px; display:flex; align-items:center; gap:.6rem; font-size:0.82rem; color:var(--accent); }
+.ex-vid .ic{ font-size:1.1rem; }
+
 /* Badges */
 .badge-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; margin-bottom:2rem; }
 .badge-card{
