@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SISR Academy — BTS SIO option SISR</title>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <div class="ambient"></div>
@@ -34,12 +34,12 @@
 <main>
 <div class="toast" id="toast"></div>
 
-<!-- ACCUEIL / HERO -->
+<!-- ACCUEIL -->
 <section id="accueil" class="section active">
 <div class="hero">
 <div class="hero-content">
 <h1>SISR Academy</h1>
-<p>Plateforme d'apprentissage gamifiée pour le <b>BTS SIO option SISR</b> — Solutions d'Infrastructure, Systèmes et Réseaux. Exercices, jeux, missions, défis et suivi de progression.</p>
+<p>Plateforme d'apprentissage gamifiée pour le <b>BTS SIO option SISR</b> — Solutions d'Infrastructure, Systèmes et Réseaux. Exercices interactifs, jeux, missions, objectifs, défis, badges et suivi de progression.</p>
 <div class="hero-stats">
 <div class="stat"><span class="n" id="stat_xp">0</span><span class="l">XP</span></div>
 <div class="stat"><span class="n" id="stat_lvl">1</span><span class="l">Niveau</span></div>
@@ -171,7 +171,7 @@
 <h2>🎯 Missions &amp; Objectifs</h2>
 <div class="btn ghost" onclick="SISR.showSection('dashboard')">Retour Dashboard</div>
 </div>
-<p class="module-desc">Accomplis des missions pour débloquer des badges et gagner des XP. Les objectifs se valident en terminant les exercices associés.</p>
+<p class="module-desc">Accomplis des missions pour débloquer des badges et gagner des XP. Chaque objectif se valide en terminant l'exercice associé.</p>
 <div class="mission-grid" id="missions_list"></div>
 </section>
 
@@ -188,7 +188,7 @@
 <button class="btn ghost" onclick="filterCat('exploitation')">Exploitation</button>
 </div>
 </div>
-<p class="module-desc">Chaque exercice terminé rapporte des XP et fait progresser ton niveau.</p>
+<p class="module-desc">Chaque exercice terminé rapporte des XP et fait progresser ton niveau. Chaque exercice possède une vidéo explicative associée.</p>
 <div class="ex-grid" id="exercices_list"></div>
 </section>
 
@@ -210,7 +210,7 @@
 
 <div class="game-arena">
 <div class="game-hud"><span>SUBNET SPRINT</span><span id="sprint_score">0</span> pts</div>
-<p style="font-size:0.9rem;color:#9aa3b2;margin-bottom:.7rem;">Trouve le masque CIDR le plus vite possible avant la fin du chrono (60s).</p>
+<p style="font-size:0.9rem;color:#9aa3b2;margin-bottom:.7rem;">Trouve le masque CIDR le plus vite possible avant la fin du chrono (60s). Score requis : 500 pts.</p>
 <div id="sprint_q" style="font-size:1.1rem;color:var(--text);font-weight:700;margin-bottom:.8rem;font-family:var(--font-mono);"></p>
 <div class="input-group"><label>Masque /X</label><input type="number" id="sprint_ans" min="0" max="32"></div>
 <button class="btn pri" onclick="SISRGames.checkSprint()">Valider</button>
@@ -252,7 +252,7 @@ Score final : <span id="sprint_final_score" style="color:var(--accent2);font-wei
 </div>
 </section>
 
-<!-- SUCCÈS / BADGES -->
+<!-- SUCCÈS -->
 <section id="succes" class="section">
 <div class="module-header">
 <h2>🏆 Succès &amp; Badges</h2>
@@ -260,36 +260,6 @@ Score final : <span id="sprint_final_score" style="color:var(--accent2);font-wei
 </div>
 <p class="module-desc">Débloque des badges en accomplissant des exercices, des missions et des jeux.</p>
 <div class="badge-grid" id="badges_list"></div>
-</section>
-
-<!-- PROFIL -->
-<section id="profil" class="section">
-<div class="module-header">
-<h2>👤 Profil</h2>
-<div class="btn ghost" onclick="SISR.showSection('accueil')">Retour Accueil</div>
-</div>
-<div class="grid">
-<div class="card">
-<h3>Informations</h3>
-<p style="color:#9aa3b2;margin-bottom:.4rem;">Pseudo : <span id="p_user" style="color:var(--text);font-weight:700;">Admin</span></p>
-<p style="color:#9aa3b2;margin-bottom:.4rem;">Niveau : <span id="p_lvl" style="color:var(--accent);font-weight:700;">1</span></p>
-<p style="color:#9aa3b2;margin-bottom:.4rem;">Dernière session : <span id="p_date" style="color:var(--muted);">—</span></p>
-<div class="input-group" style="margin-top:1rem;">
-<label>Changer le pseudo</label>
-<input type="text" id="p_new_name" value="Admin">
-</div>
-<button class="btn pri" onclick="updateUsername()">Enregistrer</button>
-</div>
-<div class="card">
-<h3>Données</h3>
-<button class="btn out" onclick="resetProgress()">Réinitialiser ma progression</button>
-<p style="margin-top:.8rem;font-size:.8rem;color:var(--muted);">Toutes les données sont stockées localement (localStorage) dans ton navigateur.</p>
-</div>
-<div class="card">
-<h3>📚 Flashcards rapides</h3>
-<div class="flash-grid" id="flashcards"></div>
-</div>
-</div>
 </section>
 
 <!-- VIDÉOS -->
@@ -467,6 +437,36 @@ Score final : <span id="sprint_final_score" style="color:var(--accent2);font-wei
 </div>
 </section>
 
+<!-- PROFIL -->
+<section id="profil" class="section">
+<div class="module-header">
+<h2>👤 Profil</h2>
+<div class="btn ghost" onclick="SISR.showSection('accueil')">Retour Accueil</div>
+</div>
+<div class="grid">
+<div class="card">
+<h3>Informations</h3>
+<p style="color:#9aa3b2;margin-bottom:.4rem;">Pseudo : <span id="p_user" style="color:var(--text);font-weight:700;">Admin</span></p>
+<p style="color:#9aa3b2;margin-bottom:.4rem;">Niveau : <span id="p_lvl" style="color:var(--accent);font-weight:700;">1</span></p>
+<p style="color:#9aa3b2;margin-bottom:.4rem;">Dernière session : <span id="p_date" style="color:var(--muted);">—</span></p>
+<div class="input-group" style="margin-top:1rem;">
+<label>Changer le pseudo</label>
+<input type="text" id="p_new_name" value="Admin">
+</div>
+<button class="btn pri" onclick="updateUsername()">Enregistrer</button>
+</div>
+<div class="card">
+<h3>Données</h3>
+<button class="btn out" onclick="resetProgress()">Réinitialiser ma progression</button>
+<p style="margin-top:.8rem;font-size:.8rem;color:var(--muted);">Toutes les données sont stockées localement (localStorage) dans ton navigateur.</p>
+</div>
+<div class="card">
+<h3>🃏 Flashcards rapides</h3>
+<div class="flash-grid" id="flashcards"></div>
+</div>
+</div>
+</section>
+
 </main>
 
 <footer>
@@ -474,9 +474,9 @@ SISR Academy — Plateforme gamifiée BTS SIO option SISR. Données stockées lo
 </footer>
 </div>
 
-<script src="assets/js/engine.js"></script>
-<script src="assets/js/exercises.js"></script>
-<script src="assets/js/games.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/exercises.js"></script>
+<script src="js/games.js"></script>
 <script>
 // ============================================================================
 // UI Assembly & Rendering
@@ -488,15 +488,12 @@ const catLabels = {
 
 function renderUI(){
   const s = SISR.state;
-  // Header
   document.getElementById('user_name').textContent = s.username;
   document.getElementById('user_xp').textContent = 'XP: '+s.xp;
-  // Hero stats
   document.getElementById('stat_xp').textContent = s.xp;
   document.getElementById('stat_lvl').textContent = s.level;
   document.getElementById('stat_ex').textContent = s.completedExercises.length;
   document.getElementById('stat_badge').textContent = s.badges.length;
-  // Dashboard
   document.getElementById('d_lvl').textContent = s.level;
   document.getElementById('d_total_xp').textContent = SISR.getTotalXPEarned();
   document.getElementById('d_ex_count').textContent = s.completedExercises.length;
@@ -504,26 +501,19 @@ function renderUI(){
   const pct = SISR.getProgressPct();
   document.getElementById('d_fill').style.width = pct+'%';
   document.getElementById('d_pct').textContent = pct+'%';
-  // Skills
   const sk = ['reseaux','systemes','securite','scripting','exploitation'];
   sk.forEach(k=>{
     document.getElementById('sk_'+k).textContent = (s.skills[k]||0)+'%';
     document.getElementById('sk_fill_'+k).style.width = (s.skills[k]||0)+'%';
   });
-  // Profile
   document.getElementById('p_user').textContent = s.username;
   document.getElementById('p_lvl').textContent = s.level;
   document.getElementById('p_date').textContent = new Date(s.lastPlayed).toLocaleDateString('fr-FR');
-  // Missions
   renderMissions();
-  // Badges
   renderBadges();
-  // Exercices
   renderExercices();
 }
 SISR.setRenderUI(renderUI);
-
-// Initial render
 renderUI();
 
 // ---------- Missions ----------
@@ -563,30 +553,13 @@ function renderExercices(filter='all'){
     const done = SISR.isExerciseCompleted(ex.id);
     const card = document.createElement('div');
     card.className = `ex-card ${done?'':'locked'}`;
-    card.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;">
-        <div>
-          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">${catLabels[ex.category]||ex.category}</div>
-          <h3 style="color:var(--accent);margin:.25rem 0 .5rem;">${ex.title}</h3>
-          <p style="color:#9aa3b2;font-size:.9rem;">${ex.desc}</p>
-        </div>
-        <span class="ex-badge ${ex.difficulty}">${ex.difficulty} — ${ex.xp} XP</span>
-      </div>
-    `;
-    const body = document.createElement('div');
-    SISREx.renderExercise(ex.id, body);
-    card.appendChild(body);
+    SISREx.renderExercise(ex.id, card);
     if(done){
       const badge = document.createElement('div');
-      badge.style.cssText='margin-top:.8rem;padding:.6rem;background:rgba(0,255,136,0.12);border:1px solid rgba(0,255,136,0.35);border-radius:8px;color:var(--accent2);font-size:.8rem;font-weight:700;';
+      badge.style.cssText='margin-top:.8rem;padding:.6rem;background:rgba(0,255,136,0.12);border:1px solid rgba(0,255,136,0.35);border-radius:11px;color:var(--accent2);font-size:.8rem;font-weight:700;';
       badge.textContent = '✓ Terminé — '+ex.xp+' XP gagné';
       card.appendChild(badge);
     }
-    // Vidéo explicative associée
-    const vid = document.createElement('div');
-    vid.className='ex-vid';
-    vid.innerHTML = `<span class="ic">🎥</span><div><div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;">Vidéo explicative</div><a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.title+' '+catLabels[ex.category]+' tutoriel')}" target="_blank">Regarder sur YouTube →</a></div>`;
-    card.appendChild(vid);
     list.appendChild(card);
   });
 }
@@ -652,7 +625,6 @@ function verifierQuiz(){
   r.style.color = score>=7?'#065f46':score>=4?'#92400e':'#991b1b';
   r.textContent = `Score : ${score} / ${quizData.length}`+(score===quizData.length?' — Excellent ! Badge "Parfait" débloqué.':score>=7?' — Très bien.':score>=4?' — Bien, révisez.':' — Revoyez les modules.');
   if(score===quizData.length){
-    // award perfect badge if not already
     if(!SISR.isBadgeEarned('quiz_perfect')){
       SISR.state.badges.push('quiz_perfect');
       SISR.addXP(400,'quiz parfait');
@@ -701,7 +673,7 @@ function updateUsername(){
 // ---------- Reset ----------
 function resetProgress(){
   if(!confirm('Réinitialiser toute ta progression ? Cette action est irréversible.')) return;
-  localStorage.removeItem('sisr_academy_v1');
+  localStorage.removeItem('sisr_academy_v2');
   location.reload();
 }
 
